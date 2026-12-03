@@ -1,0 +1,112 @@
+/* Hallmark · shape: breath rhythm, field sections alternate with light sections, product circles sit on the seams · genre: modern-minimal · theme: custom · job: buy · idea: "«Дихайте легко» буквально: голубі вдихи з однією цифрою чергуються зі світлими видихами, прилади стоять у білих колах «О» з логотипа" · vibe: "спокійно, повітряно, точно, по-медичному чисто"
+ * paper: #F6F9FC · accent: #0F2436 (signal), field #72B5FC · display: Murecho · body: Nunito Sans · hero: blue field, full-width H1 on top, O/D routes and a call button, concentrator circle lying on the section seam · nav: white fixed header with a phone button · footer: blue contacts block + light strip · imagery: the product · signature: devices in white «O» circles on the border of blue and light
+ * axes: light/geometric-sans/cool · posture: committed · surface: absolute #FFFFFF under product photos · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, client catalogue shots differ in light and angle; unified by white circles with one ring and equal product size */
+/* Hallmark · waive 7b · --color-surface and --color-on-dark #FFFFFF · client product photos are shot on pure white and must merge with the white «O» circles; #FFFFFF is in the approved concept palette (veon-concept colors) */
+/* Hallmark · answer F4 · .btn--dark is the only filled primary on light sections; .btn--outline is secondary; .btn--field is the primary only inside the dark B2B block (concept: «на тёмно-синем — заливка #72B5FC») */
+/* Hallmark · answer 11 · device scale(1.03) inside the circle on hover is motion #3 of the approved concept; the circle container stays still, the scale is the only hover signal on the image */
+/* Hallmark · answer 59 · nine sections are fixed by veon-concept (top … kontakty), each carries a client fact; the footer is the tenth landmark */
+/* Hallmark · answer 49 · .btn sets white-space: nowrap; the phone label fits at 320px (checked in the browser) */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face {
+  font-family: "Murecho";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/murecho-cyrillic-300-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Murecho";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/murecho-latin-300-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../assets/fonts/nunito-sans-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Colour roles */
+  --color-field: #72B5FC;          /* «вдих»: brand blue as a surface, dark text only */
+  --color-field-2: #A6D1FF;        /* hover / active on field, selected tab, rules on dark */
+  --color-text: #0F2436;           /* text, primary button, dark B2B block */
+  --color-bg: #F6F9FC;             /* «видих» paper */
+  --color-surface: #FFFFFF;        /* product surfaces and circles */
+  --color-text-muted: #4A5D70;     /* secondary text on light */
+  --color-text-on-field-muted: #26425E; /* secondary text on field */
+  --color-accent: #1A5DA6;         /* links on light */
+  --color-accent-ink: #FFFFFF;     /* text on an accent fill */
+  --color-rule: #D5E2EF;           /* decorative lines */
+  --color-on-dark: #FFFFFF;        /* text on the dark block */
+
+  /* Type */
+  --font-display: "Murecho", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-25: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem);
+  --fs-31: clamp(1.5rem, 1.25rem + 1vw, 1.9375rem);
+  --fs-39: clamp(1.75rem, 1.35rem + 1.6vw, 2.4375rem);
+  --fs-49: clamp(2rem, 1.4rem + 2.2vw, 3.0625rem);
+  --fs-display-s: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem);
+  --fs-figure: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --lh-display: 1.08;
+  --lh-text: 1.55;
+  --tracking-display: -0.02em;
+
+  /* Space (4/8 scale) */
+  --s-4: 0.25rem;
+  --s-8: 0.5rem;
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-24: 1.5rem;
+  --s-40: 2.5rem;
+  --s-64: 4rem;
+  --s-96: 6rem;
+  --s-144: 9rem;
+  --space: clamp(20px, 5vw, 80px);
+  --gutter: 1.5rem;
+  --container: 1280px;
+  --pad-inhale: clamp(4rem, 2rem + 6vw, 9rem);
+  --pad-exhale: clamp(3rem, 1.8rem + 3.6vw, 6rem);
+
+  /* Shape */
+  --radius: 16px;
+  --radius-img: 12px;
+  --radius-pill: 999px;
+  --ring: 2px;
+  --btn-h: 52px;
+  --tap: 44px;
+  --header-h: 72px;
+  --sticky-h: 56px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-fast: 220ms;
+  --dur: 420ms;
+  --dur-hero: 700ms;
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}

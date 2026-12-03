@@ -1,0 +1,90 @@
+---
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { phones, email, mail, hours, address, socials } from "../../data/site";
+---
+<Section id="kontakty" class="contacts inhale">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2>Подзвоніть: підберемо обладнання й умови</h2>
+      <ul role="list" class="phones">
+        {phones.map((p) => <li><a class="phone display num" href={p.href}>{p.label}</a>{" "}</li>)}
+      </ul>
+      <div class="mailrow">
+        <a class="mailrow__link" href={mail.plain}><Icon name="mail" size={22} />{email}</a>
+        <button type="button" class="btn btn--outline mailrow__copy" data-copy={email} hidden>
+          <Icon name="copy" size={18} /><span data-copy-label>Скопіювати</span>
+        </button>
+        <span class="visually-hidden" role="status" data-copy-status></span>
+      </div>
+    </div>
+
+    <dl class="info">
+      <div>
+        <dt>Графік</dt>
+        {hours.map((h) => <dd>{h}</dd>)}
+      </div>
+      <div>
+        <dt>Поштова адреса</dt>
+        <dd>{address}</dd>
+        <dd>Представництва в Києві та Дніпрі</dd>
+      </div>
+      <div>
+        <dt>Соцмережі</dt>
+        <dd class="info__social">
+          {socials.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>)}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--s-64); grid-template-columns: minmax(0, 1fr); }
+  :global(.contacts) h2 { max-width: 18ch; text-wrap: balance; }
+  .phones { list-style: none; margin: var(--s-40) 0 0; padding: 0; display: grid; gap: var(--s-8); }
+  .phone {
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.8125rem); line-height: 1.1; text-decoration: none;
+    display: inline-block; border-bottom: 1.5px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .phone:hover { border-bottom-color: var(--color-text); }
+  .mailrow { margin-top: var(--s-24); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-24); }
+  .mailrow__link { display: inline-flex; align-items: center; gap: var(--s-8); min-height: var(--tap); font-size: var(--fs-20); font-weight: 600; text-underline-offset: 4px; }
+  .mailrow__link:hover { text-decoration-thickness: 3px; }
+  .mailrow__copy { min-height: var(--tap); font-size: var(--fs-16); padding-inline: var(--s-16); }
+
+  .info { margin: 0; display: grid; gap: var(--s-24); align-content: start; }
+  .info > div { border-top: 1px solid var(--color-text); padding-top: var(--s-12); }
+  .info dt { font-weight: 600; margin-bottom: var(--s-4); }
+  .info dd { margin: 0; color: var(--color-text); }
+  .info__social { display: flex; gap: var(--s-24); }
+  .info__social a { min-height: var(--tap); display: inline-flex; align-items: center; text-underline-offset: 4px; }
+  .info__social a:hover { text-decoration-thickness: 3px; }
+
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .contacts__main { grid-column: 1 / span 7; }
+    .info { grid-column: 9 / span 4; padding-top: var(--s-12); }
+  }
+</style>
+
+<script>
+  // Copy e-mail; the button appears only when scripts and the clipboard API are available.
+  const btn = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const label = btn?.querySelector<HTMLElement>("[data-copy-label]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  if (btn && label && navigator.clipboard) {
+    btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        label.textContent = "Скопійовано";
+        if (status) status.textContent = "Адресу скопійовано";
+        window.setTimeout(() => { label.textContent = "Скопіювати"; }, 2000);
+      } catch {
+        label.textContent = "Не вдалося";
+      }
+    });
+  }
+</script>

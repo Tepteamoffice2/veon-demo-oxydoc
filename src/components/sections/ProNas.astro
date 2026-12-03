@@ -1,0 +1,70 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE } from "../../data/site";
+
+// B-F001, B-F004
+const steps = [
+  { year: "2010", text: "Почали з мережі кисневих барів. Відтоді постачаємо медичне й кисневе обладнання." },
+  { year: "2020", text: "Ребрендинг і реєстрація торгової марки OXYDOC." },
+  { year: "2020 і 2021", text: "Національна премія «Вибір Країни» в номінації про найкращу відповідь на COVID-19." },
+];
+---
+<Section id="pro-nas" rec="U-R007" class="about exhale">
+  <div class="container">
+    <h2 class="about__h">Про OXYDOC</h2>
+
+    <ol role="list" class="line">
+      {steps.map((s, i) => (
+        <li class="line__step" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="line__dot" aria-hidden="true"></span>
+          <p class="line__year display num">{s.year}</p>
+          <p class="line__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="facts">
+      <div class="fact">
+        <h3 class="fact__h">Виставки</h3>
+        <p>Medica (Дюссельдорф), Arab Health (Дубай), Expomed Eurasia (Стамбул), Public Health (Київ).</p>
+      </div>
+      <div class="fact">
+        <h3 class="fact__h">Партнерство</h3>
+        <p>Офіційний представник DeVilbiss Healthcare в Україні, за даними компанії. Прямі поставки від виробників.</p>
+      </div>
+      <div class="fact">
+        <h3 class="fact__h">Відгуки в Google</h3>
+        <p><span class="fact__big display num">4,9</span> 62 відгуки, станом на 03.12.2026.</p>
+      </div>
+    </div>
+    <p class="about__more"><FutureLink note={FUTURE}>Про компанію</FutureLink></p>
+  </div>
+</Section>
+
+<style>
+  .about__h { margin-bottom: var(--s-40); }
+  .line { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-24); position: relative; }
+  .line__step { position: relative; display: grid; gap: var(--s-8); padding-left: var(--s-40); }
+  .line__step::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: calc(-1 * var(--s-24)); width: 1px; background: var(--color-text); }
+  .line__step:last-child::before { display: none; }
+  .line__dot { position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; border: var(--ring) solid var(--color-field); background: var(--color-surface); }
+  .line__year { font-size: var(--fs-39); }
+  .line__text { max-width: 34ch; }
+
+  .facts { margin-top: var(--s-64); display: grid; gap: var(--s-24); grid-template-columns: minmax(0, 1fr); }
+  .fact { border-top: 1px solid var(--color-rule); padding-top: var(--s-16); display: grid; gap: var(--s-8); align-content: start; }
+  .fact__h { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-18); letter-spacing: 0; }
+  .fact p { color: var(--color-text-muted); }
+  .fact__big { display: block; font-size: var(--fs-39); color: var(--color-text); line-height: 1.1; }
+  .about__more { margin-top: var(--s-24); }
+  .about__more :global(.future-link) { min-height: var(--tap); font-weight: 600; }
+
+  @media (min-width: 1024px) {
+    .line { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .line__step { padding-left: 0; padding-top: var(--s-40); }
+    .line__step::before { left: 26px; right: calc(-1 * var(--gutter)); top: 11px; bottom: auto; width: auto; height: 1px; }
+    .line__dot { top: 0; }
+    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo_ua.png";
+import { FUTURE, directions } from "../data/site";
+const pages = ["Каталог", "Оренда", "Закладам", "Доставка й оплата", "Гарантія", "Про нас", "Корисне"];
+const legal = ["Публічна оферта", "Політика конфіденційності"];
+---
+<footer class="foot" data-rec="U-R011">
+  <div class="container foot__grid">
+    <div class="foot__brand">
+      <a href="#top" class="foot__logo" aria-label="OXYDOC, на початок сторінки">
+        <Image src={logo} alt="" width={150} height={36} densities={[1, 2]} />
+      </a>
+      <p class="foot__lang"><span aria-current="true">Укр</span> <FutureLink note={FUTURE}>Рус</FutureLink></p>
+    </div>
+    <nav class="foot__col" aria-label="Напрями каталогу">
+      <h2 class="foot__h">Напрями</h2>
+      <ul role="list">{directions.map((d) => <li><FutureLink note={FUTURE}>{d.title}</FutureLink></li>)}</ul>
+    </nav>
+    <nav class="foot__col" aria-label="Розділи сайту">
+      <h2 class="foot__h">Розділи</h2>
+      <ul role="list">{pages.map((p) => <li><FutureLink note={FUTURE}>{p}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="foot__col">
+      <h2 class="foot__h">Документи</h2>
+      <ul role="list">{legal.map((p) => <li><FutureLink note={FUTURE}>{p}</FutureLink></li>)}</ul>
+      <p class="foot__copy">© OXYDOC, 2026</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--color-bg); padding: var(--s-64) 0 var(--s-40); font-size: var(--fs-16); }
+  .foot__grid { display: grid; gap: var(--s-40); grid-template-columns: minmax(0, 1fr); }
+  .foot__logo { display: inline-block; border-radius: 4px; }
+  .foot__logo img { width: 150px; height: auto; }
+  .foot__lang { margin-top: var(--s-16); display: flex; gap: var(--s-16); }
+  .foot__lang span[aria-current] { font-weight: 600; }
+  .foot__h { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-16); letter-spacing: 0; margin-bottom: var(--s-8); }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .foot li :global(.future-link) { min-height: 36px; color: var(--color-text-muted); }
+  .foot__copy { margin-top: var(--s-24); color: var(--color-text-muted); }
+  @media (min-width: 768px) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .foot__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--gutter); } }
+</style>

@@ -1,0 +1,86 @@
+/* OXYDOC shared styles: typography, rhythm («вдих / видих»), buttons, FutureLink, focus. Values only via tokens.css. */
+
+html { overflow-x: clip; scrollbar-color: var(--color-text-muted) var(--color-bg); }
+body { overflow-x: clip; }
+::selection { background: var(--color-field-2); color: var(--color-text); }
+body { font-size: var(--fs-18); line-height: var(--lh-text); font-variant-numeric: lining-nums; }
+@media (max-width: 767px) { body { font-size: var(--fs-16); } }
+.container { width: min(100% - 2 * var(--space), var(--container)); }
+main { padding-top: var(--header-h); }
+
+h1, h2, h3, .display {
+  font-family: var(--font-display); font-weight: 300;
+  line-height: var(--lh-display); letter-spacing: var(--tracking-display);
+  margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance;
+}
+h2 { font-size: var(--fs-49); }
+h3 { font-size: var(--fs-31); }
+p { margin: 0; }
+.lead { font-size: var(--fs-20); max-width: 52ch; }
+@media (max-width: 767px) { .lead { font-size: var(--fs-18); } }
+.muted { color: var(--color-text-muted); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+/* Rhythm */
+.inhale { background: var(--color-field); padding-block: var(--pad-inhale); }
+.exhale { background: var(--color-bg); padding-block: var(--pad-exhale); }
+.exhale--white { background: var(--color-surface); }
+.dense { background: var(--color-text); color: var(--color-on-dark); padding-block: var(--pad-inhale); }
+
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+
+/* Buttons: capsule (echo of the logo circles) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8);
+  min-height: var(--btn-h); padding: 0 var(--s-24);
+  border-radius: var(--radius-pill); border: 1.5px solid transparent;
+  font: 600 var(--fs-18)/1.2 var(--font-body); text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--dark { background: var(--color-text); color: var(--color-surface); }
+.btn--dark:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--outline { border-color: var(--color-text); color: var(--color-text); background: var(--color-surface); }
+.btn--outline:hover { background: var(--color-field-2); }
+.btn--field { background: var(--color-field); color: var(--color-text); }
+.btn--field:hover { background: var(--color-field-2); }
+.btn--text {
+  min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--color-accent);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+.btn--text:hover { text-decoration-thickness: 3px; }
+
+/* Focus: 2px ring in the text colour, instant (Floor 6) */
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; transition: none; }
+.dense :focus-visible { outline-color: var(--color-field); }
+
+/* FutureLink: dashed underline, capsule note «Розділ у розробці» */
+.future-link {
+  text-decoration: underline dashed var(--color-text-muted); text-decoration-thickness: 1px; text-underline-offset: 5px;
+  border-radius: 4px;
+}
+.dense .future-link { text-decoration-color: var(--color-field-2); }
+.future-link__note[aria-hidden="true"] {
+  border-radius: var(--radius-pill); font-family: var(--font-body); font-size: var(--fs-14); font-weight: 600;
+  padding: var(--s-4) var(--s-12); letter-spacing: 0; text-decoration: none;
+  background: var(--color-text); color: var(--color-surface);
+}
+.dense .future-link__note[aria-hidden="true"] { background: var(--color-field); color: var(--color-text); }
+.future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { transition-duration: var(--dur-fast); }
+
+/* Section heading block */
+.sec-head { display: grid; gap: var(--s-16); margin-bottom: var(--s-64); }
+@media (max-width: 767px) { .sec-head { margin-bottom: var(--s-40); } }
+
+/* Reveal: one quiet effect for the whole page (concept, motion #2) */
+.js [data-reveal]:not(.is-visible) { transform: translateY(12px); }
+@media (max-width: 767px) {
+  .js [data-reveal]:not(.is-visible) { transform: translateY(8px); }
+  [data-reveal] { transition-delay: 0ms; }
+}
+
+/* Room for the sticky bar on phones */
+@media (max-width: 767px) { body { padding-bottom: var(--sticky-h); } }

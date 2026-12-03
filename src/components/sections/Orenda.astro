@@ -1,0 +1,126 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { FUTURE, phones } from "../../data/site";
+---
+<Section id="orenda" rec="U-R010,B-R002,SEO-R010,M-R006" class="rent inhale">
+  <div class="container">
+    <h2 class="rent__title">Оренда кисневого концентратора на період лікування</h2>
+
+    <dl class="figs">
+      <div class="fig">
+        <dt class="fig__label">Термін, коли оренда вигідніша за покупку</dt>
+        <dd class="fig__num display">1–6&nbsp;міс.</dd>
+      </div>
+      <div class="fig">
+        <dt class="fig__label">Вартість оренди, 4 позиції</dt>
+        <dd class="fig__num display">від 3&nbsp;000&nbsp;грн</dd>
+      </div>
+    </dl>
+
+    <div class="cmp" data-tabs>
+      <div class="cmp__tabs" role="tablist" aria-label="Купити чи орендувати" hidden data-tablist>
+        <button type="button" role="tab" id="tab-rent" aria-controls="panel-rent" aria-selected="true" class="cmp__tab">Орендувати</button>
+        <button type="button" role="tab" id="tab-buy" aria-controls="panel-buy" aria-selected="false" tabindex="-1" class="cmp__tab">Купити</button>
+      </div>
+
+      <div class="cmp__panel is-active" id="panel-rent" role="tabpanel" aria-labelledby="tab-rent">
+        <h3 class="cmp__h">Орендувати</h3>
+        <ul role="list" class="cmp__list">
+          <li>4 позиції від 3&nbsp;000 до 30&nbsp;000&nbsp;грн, разом з орендою кисневого бару</li>
+          <li>Потрібні паспорт та ідентифікаційний код</li>
+          <li>Застава індивідуально: суму назве менеджер під час дзвінка</li>
+          <li>Маска або канюля окремо, 100&nbsp;грн</li>
+          <li>Оренда по всій Україні</li>
+        </ul>
+      </div>
+
+      <div class="cmp__panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy">
+        <h3 class="cmp__h">Купити</h3>
+        <ul role="list" class="cmp__list">
+          <li>97 моделей у категорії «Кисневі концентратори»</li>
+          <li>Власна торгова марка OXYDOC, наприклад CP101</li>
+          <li>Можна в розстрочку</li>
+          <li>Гарантія від 2 тижнів до 36 місяців залежно від виробника</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rent__act">
+      <a class="btn btn--dark" href={phones[0].href}><Icon name="phone" size={20} />Подзвонити щодо оренди</a>
+      <FutureLink note={FUTURE}>Умови оренди</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .rent__title { max-width: 20ch; }
+  .figs { margin: var(--s-40) 0 0; display: grid; gap: var(--s-24); }
+  .fig { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-8); margin: 0; }
+  .fig__label { min-height: calc(2 * 1.55em); }
+  .fig__num { margin: 0; font-size: var(--fs-figure); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fig__label { font-size: var(--fs-16); color: var(--color-text-on-field-muted); max-width: 30ch; }
+
+  .cmp { margin-top: var(--s-64); display: grid; gap: var(--s-24); }
+  .cmp__tabs { display: none; }
+  .cmp__h { font-size: var(--fs-31); margin-bottom: var(--s-16); }
+  .cmp__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-12); max-width: 46ch; }
+  .cmp__list li { position: relative; padding-left: var(--s-24); }
+  .cmp__list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--color-text); }
+
+  .rent__act { margin-top: var(--s-40); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-16) var(--s-24); }
+
+  /* Phones: tabs, only when scripts run (otherwise both lists are shown one after another) */
+  @media (max-width: 767px) {
+    :global(.js) .cmp__tabs:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-field-2); border-radius: var(--radius-pill); padding: var(--s-4); }
+    .cmp__tab {
+      min-height: var(--tap); border: 0; border-radius: var(--radius-pill); background: transparent;
+      font: 600 var(--fs-16)/1 var(--font-body); color: var(--color-text); cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .cmp__tab[aria-selected="true"] { background: var(--color-surface); }
+    :global(.js) .cmp[data-ready] .cmp__panel:not(.is-active) { display: none; }
+    :global(.js) .cmp[data-ready] .cmp__h { display: none; }
+    :global(.js) .cmp[data-ready] .cmp__panel.is-active { animation: panel-in var(--dur-fast) var(--ease-out); }
+    .rent__act .btn { width: 100%; }
+  }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .cmp[data-ready] .cmp__panel.is-active { animation: none; } }
+
+  @media (min-width: 768px) {
+    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-64); align-items: end; }
+    .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+    .cmp__panel { padding-right: var(--s-40); }
+    .cmp__panel + .cmp__panel { padding-left: var(--s-40); border-left: 1px solid var(--color-text); }
+  }
+</style>
+
+<script>
+  // Motion #4: «Купити / Орендувати» tabs on phones. Without scripts both lists stay visible.
+  const root = document.querySelector<HTMLElement>("[data-tabs]");
+  const list = root?.querySelector<HTMLElement>("[data-tablist]");
+  if (root && list) {
+    list.hidden = false;
+    root.dataset.ready = "";
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>("[role=tab]"));
+    const select = (t: HTMLButtonElement, focus = false) => {
+      for (const x of tabs) {
+        const on = x === t;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls") ?? "")?.classList.toggle("is-active", on);
+      }
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          if (n) select(n, true);
+        }
+      });
+    });
+  }
+</script>

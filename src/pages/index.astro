@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import DliaDomu from "../components/sections/DliaDomu.astro";
+import Orenda from "../components/sections/Orenda.astro";
+import Modeli from "../components/sections/Modeli.astro";
+import Zakladam from "../components/sections/Zakladam.astro";
+import Napriamy from "../components/sections/Napriamy.astro";
+import Umovy from "../components/sections/Umovy.astro";
+import ProNas from "../components/sections/ProNas.astro";
+import Kontakty from "../components/sections/Kontakty.astro";
+import { email, socials } from "../data/site";
+
+// Organization + WebSite (SEO-R006, client.json). url/logo describe the company (structured data, not a link on the page).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "OXYDOC",
+      url: "https://oxydoc.ua/",
+      logo: "https://oxydoc.ua/image/catalog/logo_ua.png",
+      telephone: ["+380678065588", "+380506055588"],
+      email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Єреванська, 46",
+        addressLocality: "Дніпро",
+        postalCode: "49100",
+        addressCountry: "UA",
+      },
+      sameAs: socials.map((s) => s.href),
+    },
+    { "@type": "WebSite", name: "OXYDOC", url: "https://oxydoc.ua/", inLanguage: "uk" },
+  ],
+};
+---
+<Base
+  lang="uk"
+  title="Кисневі концентратори, CPAP і ШВЛ — продаж і оренда | OXYDOC"
+  description="Кисневе й респіраторне обладнання для дому та медзакладів з 2010 року: концентратори, CPAP, ШВЛ, оренда на 1–6 місяців. Відправка в день замовлення до 13:00."
+>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R006" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <DliaDomu />
+  <Orenda />
+  <Modeli />
+  <Zakladam />
+  <Napriamy />
+  <Umovy />
+  <ProNas />
+  <Kontakty />
+  <Footer slot="footer" />
+  <StickyBar slot="footer" />
+</Base>

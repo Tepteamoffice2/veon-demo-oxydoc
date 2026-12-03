@@ -1,0 +1,57 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE } from "../../data/site";
+
+// company.geography[0], company.products_services[4], [5], [6]
+const cols = [
+  { h: "Доставка", items: ["По всій Україні", "Нова пошта на відділення", "Кур'єр по місту або Новою поштою", "Самовивіз", "Передоплата від 5% для Нової пошти і кур'єра"] },
+  { h: "Оплата", items: ["Післяплата Новою поштою", "Картка онлайн", "Рахунок для юросіб і ФОП", "Розстрочка"] },
+  { h: "Гарантія", items: ["Від 2 тижнів до 36 місяців залежно від виробника", "Ремонт в авторизованих сервісних центрах", "Повернення невикористаного товару протягом 14 днів"] },
+];
+---
+<Section id="umovy" class="terms exhale exhale--white">
+  <div class="container terms__grid">
+    <div class="terms__big">
+      <h2 class="terms__h">Доставка, оплата, гарантія</h2>
+      <p class="terms__num display num">13:00</p>
+      <p class="terms__cap">Замовили до 13:00 — відправимо в день замовлення.</p>
+    </div>
+    <div class="terms__cols">
+      {cols.map((c) => (
+        <div class="tcol">
+          <h3 class="tcol__h">{c.h}</h3>
+          <ul role="list">{c.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      ))}
+      <p class="terms__links">
+        <FutureLink note={FUTURE}>Доставка і оплата</FutureLink>
+        <FutureLink note={FUTURE}>Гарантія і повернення</FutureLink>
+      </p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .terms__grid { display: grid; gap: var(--s-40); grid-template-columns: minmax(0, 1fr); }
+  .terms__big { display: grid; gap: var(--s-12); align-content: start; }
+  .terms__h { margin-bottom: var(--s-24); }
+  .terms__num { font-size: clamp(5rem, 2rem + 12vw, 11rem); line-height: 0.9; color: var(--color-text); }
+  .terms__cap { font-size: var(--fs-20); max-width: 22ch; }
+  .terms__cols { display: grid; gap: var(--s-40); grid-template-columns: minmax(0, 1fr); }
+  .tcol { border-top: 1px solid var(--color-text); padding-top: var(--s-16); }
+  .tcol__h { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-20); letter-spacing: 0; margin-bottom: var(--s-12); }
+  .tcol ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-8); color: var(--color-text-muted); }
+  .terms__links { display: flex; flex-wrap: wrap; gap: var(--s-24); }
+  .terms__links :global(.future-link) { min-height: var(--tap); font-weight: 600; }
+
+  @media (min-width: 768px) {
+    .terms__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .terms__links { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .terms__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .terms__big { grid-column: 1 / span 5; }
+    .terms__cols { grid-column: 6 / span 7; padding-top: var(--s-96); }
+  }
+</style>

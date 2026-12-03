@@ -1,0 +1,78 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import Icon from "../Icon.astro";
+import { FUTURE, phones, mail } from "../../data/site";
+
+// B-F006: delivery reports from the client's «Досягнення» section
+const deliveries = [
+  { who: "Дитяча лікарня №1 Києва", what: "автоклав Melag Vacuclave 550", when: null },
+  { who: "Фастів", what: "гінекологічне крісло KL-2C", when: "28.07.2026" },
+  { who: "Військова частина", what: "кисневі концентратори Saros", when: null },
+  { who: "Військові медики", what: "ларингоскопи", when: null },
+];
+---
+<Section id="zakladam" rec="U-R003,U-R007" class="b2b dense">
+  <div class="container b2b__grid">
+    <div class="b2b__main">
+      <h2>Закладам: опт і рахунок для юросіб і ФОП</h2>
+      <ul role="list" class="b2b__groups">
+        <li><span class="b2b__group">ШВЛ, НІВЛ, HFOT</span> і відкашлювачі</li>
+        <li><span class="b2b__group">Кисневі станції</span> киснева й азотна, газифікатори</li>
+        <li><span class="b2b__group">Обладнання для відділень</span> стерилізація, хірургія, неонатологія, кардіологія, меблі та інше</li>
+      </ul>
+      <p class="b2b__terms">Опт і роздріб, індивідуальна знижка для лікарень, клінік і медустанов. Працюємо з державними й приватними лікарнями, благодійними фондами, реабілітаційними центрами.</p>
+      <div class="b2b__act">
+        <a class="btn btn--field" href={mail.b2b}><Icon name="mail" size={20} />Запросити рахунок / КП</a>
+        <a class="b2b__phone num" href={phones[0].href}>{phones[0].label}</a>
+      </div>
+      <p class="b2b__more">
+        <FutureLink note={FUTURE}>Усі поставки</FutureLink>
+        <FutureLink note={FUTURE}>Партнерам і дилерам</FutureLink>
+      </p>
+    </div>
+
+    <div class="b2b__cases">
+      <h3 class="b2b__cases-h">Поставки</h3>
+      <ol role="list" class="cases">
+        {deliveries.map((d, i) => (
+          <li class="case" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <p class="case__who display">{d.who}</p>
+            <p class="case__what">{d.what}{d.when && <span class="case__when num">, {d.when}</span>}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="b2b__src">З розділу «Досягнення» компанії: звіти про поставки закладам і військовим.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.b2b) h2 { color: var(--color-on-dark); max-width: 18ch; }
+  .b2b__grid { display: grid; gap: var(--s-64); grid-template-columns: minmax(0, 1fr); }
+  .b2b__main { display: grid; gap: var(--s-24); align-content: start; }
+  .b2b__groups { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-16); }
+  .b2b__groups li { display: grid; gap: 2px; color: var(--color-field-2); font-size: var(--fs-16); padding-top: var(--s-16); border-top: 1px solid var(--color-text-on-field-muted); }
+  .b2b__group { font-size: var(--fs-20); font-weight: 600; color: var(--color-on-dark); }
+  .b2b__terms { color: var(--color-on-dark); max-width: 48ch; }
+  .b2b__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-16) var(--s-24); }
+  .b2b__phone { color: var(--color-on-dark); font-weight: 600; min-height: var(--tap); display: inline-flex; align-items: center; text-underline-offset: 4px; }
+  .b2b__phone:hover { color: var(--color-field-2); }
+  .b2b__more { display: flex; flex-wrap: wrap; gap: var(--s-24); color: var(--color-on-dark); }
+  .b2b__more :global(.future-link) { min-height: var(--tap); }
+
+  .b2b__cases-h { font-size: var(--fs-25); color: var(--color-field-2); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; margin-bottom: var(--s-24); }
+  .cases { list-style: none; margin: 0; padding: 0; display: grid; }
+  .case { padding: var(--s-24) 0; border-top: 1px solid var(--color-text-on-field-muted); display: grid; gap: var(--s-8); }
+  .case:last-child { border-bottom: 1px solid var(--color-text-on-field-muted); }
+  .case__who { font-size: var(--fs-39); color: var(--color-field); line-height: 1.1; }
+  .case__what { color: var(--color-on-dark); font-size: var(--fs-18); }
+  .b2b__src { margin-top: var(--s-16); font-size: var(--fs-14); color: var(--color-field-2); }
+
+  @media (max-width: 599px) { .b2b__act .btn { width: 100%; } }
+  @media (min-width: 1024px) {
+    .b2b__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .b2b__main { grid-column: 1 / span 5; }
+    .b2b__cases { grid-column: 7 / span 6; padding-top: var(--s-8); }
+  }
+</style>

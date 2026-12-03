@@ -1,0 +1,123 @@
+---
+import Section from "../Section.astro";
+import ProductCircle from "../ProductCircle.astro";
+import Icon from "../Icon.astro";
+import cp101 from "../../assets/products/cp101.png";
+import { phones, email, mail } from "../../data/site";
+---
+<Section id="top" rec="U-R001" class="hero inhale">
+  <div class="container hero__grid">
+    <h1 class="hero__title" data-rec="SEO-R009">Кисневе й респіраторне обладнання для&nbsp;дому та медзакладів</h1>
+
+    <div class="hero__body">
+      <p class="lead hero__sub">З 2010 року. Концентратори, CPAP і ШВЛ — продаж і оренда. Відправка в день замовлення до 13:00.</p>
+
+      <ul class="routes" role="list" aria-label="Оберіть, для кого обладнання">
+        <li class="hero__step" style="--i:1">
+          <a class="route" href="#dlia-domu">
+            <span class="route__mark route__mark--o" aria-hidden="true"></span>
+            <span class="route__text"><span class="route__label">Для дому</span><span class="route__hint">кисень, CPAP, оренда</span></span>
+          </a>
+        </li>
+        <li class="hero__step" style="--i:2">
+          <a class="route" href="#zakladam">
+            <span class="route__mark route__mark--d" aria-hidden="true"></span>
+            <span class="route__text"><span class="route__label">Для закладу</span><span class="route__hint">опт, рахунок, ШВЛ</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="hero__act hero__step" style="--i:3">
+        <a class="btn btn--dark hero__call nowrap" data-rec="M-R005" href={phones[0].href}><Icon name="phone" size={20} />Подзвонити <span class="num">{phones[0].label}</span></a>
+        <p class="hero__alt">
+          або <a href={phones[1].href} class="num">{phones[1].label}</a>,
+          <a href={mail.plain}>{email}</a>
+        </p>
+      </div>
+    </div>
+
+    <figure class="hero__device" data-rec="P-R001,SEO-R003">
+      <span class="hero__arc" aria-hidden="true"></span>
+      <ProductCircle src={cp101} alt="Кисневий концентратор OXYDOC CP101" ring={false} eager sizes="(min-width: 1200px) 500px, (min-width: 768px) 40vw, 260px" widths={[260, 400, 520, 700]} class="hero__circle" />
+      <figcaption class="hero__cap">Концентратор OXYDOC CP101 — 10&nbsp;л/хв, з&nbsp;датчиком кисню</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  :global(.hero) { position: relative; padding-top: var(--s-40); padding-bottom: 0; }
+  .hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero__title { font-size: var(--fs-display-s); max-width: 16ch; }
+  .hero__body { display: grid; gap: var(--s-24); margin-top: var(--s-24); }
+  .hero__sub { color: var(--color-text); }
+
+  /* Routes: O = home, D = facility (logo geometry) */
+  .routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
+  .route {
+    display: grid; gap: var(--s-12); align-content: start; height: 100%;
+    min-height: 96px; padding: var(--s-16);
+    background: var(--color-surface); border-radius: var(--radius);
+    text-decoration: none; color: var(--color-text);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .route:hover { background: var(--color-field-2); }
+  .route:active { transform: scale(0.98); }
+  .route__text { display: grid; gap: 2px; }
+  .route__label { font-weight: 600; font-size: var(--fs-18); line-height: 1.25; }
+  .route__hint { font-size: var(--fs-14); color: var(--color-text-muted); line-height: 1.35; }
+  .route:hover .route__hint { color: var(--color-text-on-field-muted); }
+  .route:hover .route__label { text-decoration: underline; text-underline-offset: 4px; }
+
+  .route__mark { position: relative; width: 28px; height: 28px; flex: none; }
+  .route__mark::before, .route__mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+  .route__mark--o::before { border: 3px solid var(--color-text); }
+  .route__mark--o::after { background: var(--color-text); clip-path: circle(0 at 50% 50%); transition: clip-path var(--dur-fast) var(--ease-out); }
+  .route__mark--d::before { border: 3px solid var(--color-text); clip-path: inset(0 0 0 50%); }
+  .route__mark--d::after { background: var(--color-text); clip-path: circle(0 at 50% 50%); transition: clip-path var(--dur-fast) var(--ease-out); }
+  .route:hover .route__mark--o::after, .route:focus-visible .route__mark--o::after { clip-path: circle(50% at 50% 50%); }
+  .route:hover .route__mark--d::after, .route:focus-visible .route__mark--d::after { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
+
+  .hero__act { display: grid; gap: var(--s-12); }
+  .hero__call { width: 100%; }
+  .hero__alt { font-size: var(--fs-16); color: var(--color-text); }
+  .hero__alt a { text-underline-offset: 3px; }
+  .hero__alt a:hover { text-decoration-thickness: 2px; }
+
+  /* Device circle lies on the seam between the blue field and the next light section */
+  .hero__device { margin: var(--s-40) auto 0; position: relative; width: min(260px, 72vw); margin-bottom: calc(min(260px, 72vw) / -2); z-index: 2; }
+  .hero__arc {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: var(--ring) solid var(--color-text);
+    transform: translateX(14%);
+    clip-path: inset(0 0 0 64%);
+  }
+  .hero__cap { position: absolute; top: calc(100% + var(--s-12)); left: 50%; transform: translateX(-50%); width: max-content; max-width: 86vw; font-size: var(--fs-14); color: var(--color-text-muted); text-align: center; }
+
+  @media (min-width: 600px) {
+    .hero__call { width: auto; justify-self: start; }
+    .route { grid-template-columns: auto 1fr; align-items: center; min-height: 72px; }
+  }
+
+  @media (min-width: 1024px) {
+    :global(.hero) { padding-top: var(--s-64); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .hero__title { grid-column: 1 / span 10; max-width: none; }
+    .hero__body { grid-column: 1 / span 6; margin-top: var(--s-40); padding-bottom: var(--s-96); align-content: start; }
+    .hero__act { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s-24); }
+    .hero__device {
+      grid-column: 8 / span 5; grid-row: 2; align-self: end;
+      width: 100%; max-width: 500px; justify-self: end;
+      margin: 0 0 calc(min(500px, 100%) / -2);
+    }
+    .hero__arc { transform: translateX(9%); }
+    .hero__cap { left: auto; right: 0; transform: none; text-align: right; }
+  }
+
+  /* Motion #1: inhale on load. Pure CSS, ends visible; H1 is never animated (LCP). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__device :global(.hero__circle) { animation: inhale-circle var(--dur-hero) var(--ease-out) both; }
+    .hero__step { animation: inhale-step 480ms var(--ease-out) both; animation-delay: calc(120ms + var(--i) * 60ms); }
+  }
+  @keyframes inhale-circle { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+  @keyframes inhale-step { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>

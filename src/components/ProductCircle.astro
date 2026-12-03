@@ -1,0 +1,53 @@
+---
+// Signature of the concept: a device standing in a white «O» circle from the OXYDOC logo.
+// No photo -> the model name is set inside the circle (never a grey placeholder).
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  ring?: boolean;
+  eager?: boolean;
+  class?: string;
+  fallbackName?: string;
+}
+const { src, alt, sizes, widths = [240, 360, 480, 700], ring = true, eager = false, class: cls, fallbackName } = Astro.props;
+---
+<div class:list={["pcircle", { "pcircle--ring": ring }, cls]}>
+  {src ? (
+    <Picture
+      src={src}
+      alt={alt}
+      widths={widths.filter((w) => w <= src.width)}
+      sizes={sizes}
+      formats={["avif", "webp"]}
+      fallbackFormat="webp"
+      quality={85}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      decoding={eager ? "sync" : "async"}
+      class="pcircle__img"
+    />
+  ) : (
+    <span class="pcircle__name">{fallbackName}<span class="pcircle__note">зображення клієнта</span></span>
+  )}
+</div>
+
+<style>
+  .pcircle {
+    position: relative; aspect-ratio: 1; width: 100%;
+    border-radius: 50%; background: var(--color-surface);
+    display: grid; place-items: center; overflow: hidden; isolation: isolate;
+  }
+  .pcircle--ring { border: var(--ring) solid var(--color-field); }
+  .pcircle :global(picture) { display: contents; }
+  .pcircle :global(.pcircle__img) {
+    width: 72%; height: 72%; object-fit: contain; mix-blend-mode: multiply;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .pcircle__name { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-25); text-align: center; padding: 18%; display: grid; gap: var(--s-8); }
+  .pcircle__note { font-family: var(--font-body); font-size: var(--fs-14); color: var(--color-text-muted); }
+</style>

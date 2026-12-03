@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/logo_ua.png";
+import { FUTURE, nav, phones, email, mail } from "../data/site";
+---
+<header class="site-header" data-rec="U-R011,B-R002" data-header>
+  <div class="container bar">
+    <a class="logo" href="#top" aria-label="OXYDOC, на початок сторінки">
+      <Image src={logo} alt="" width={150} height={36} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <nav class="dnav" aria-label="Головне меню">
+      <ul role="list">
+        <li><FutureLink note={FUTURE} class="dnav__future">Каталог</FutureLink></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <FutureLink note={FUTURE} class="search">
+        <Icon name="search" size={18} /><span class="search__label">Пошук по каталогу</span>
+      </FutureLink>
+      <div class="lang" aria-label="Мова сайту" role="group">
+        <span class="lang__current" aria-current="true">Укр</span>
+        <FutureLink note={FUTURE} class="lang__alt">Рус</FutureLink>
+      </div>
+      <a class="btn btn--dark btn--header nowrap" href={phones[0].href}>
+        <Icon name="phone" size={18} /><span class="btn--header__num">{phones[0].label}</span>
+        <span class="visually-hidden btn--header__sr">Подзвонити {phones[0].label}</span>
+      </a>
+
+      <details class="mnav" data-mnav>
+        <summary class="mnav__toggle" aria-label="Меню">
+          <Icon name="menu" size={24} class="mnav__open" />
+          <Icon name="close" size={24} class="mnav__close" />
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Меню для телефона">
+            <ul role="list" class="mnav__list">
+              {nav.map((n) => <li><a href={n.href} data-mnav-link>{n.label}</a></li>)}
+              <li><FutureLink note={FUTURE}>Каталог</FutureLink></li>
+              <li><a href="#napriamy" data-mnav-link>Усі напрями</a></li>
+            </ul>
+          </nav>
+          <div class="mnav__contacts">
+            <ul role="list" class="mnav__phones">{phones.map((p) => <li><a class="mnav__phone" href={p.href}>{p.label}</a>{" "}</li>)}</ul>
+            <a class="mnav__mail" href={mail.plain}>{email}</a>
+            <p class="mnav__lang"><span aria-current="true">Укр</span> <FutureLink note={FUTURE}>Рус</FutureLink></p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    height: var(--header-h);
+    background: var(--color-surface);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--color-rule); }
+  .bar { height: 100%; display: flex; align-items: center; gap: var(--s-24); }
+  .logo { display: block; flex: none; border-radius: 4px; }
+  .logo img { width: 132px; height: auto; }
+
+  .dnav { display: none; }
+  .dnav ul { display: flex; align-items: center; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  .dnav a, .dnav :global(.dnav__future) {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-8);
+    font-size: var(--fs-16); font-weight: 600; text-decoration: none; color: var(--color-text); white-space: nowrap;
+    border-radius: var(--radius-pill);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .dnav a:hover { background: var(--color-bg); }
+  .dnav a:active { background: var(--color-rule); }
+
+  .tools { margin-left: auto; display: flex; align-items: center; gap: var(--s-16); }
+  .tools :global(.search) { display: none; gap: var(--s-8); min-height: var(--tap); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .lang { display: none; align-items: center; gap: var(--s-8); font-size: var(--fs-14); }
+  .lang__current { font-weight: 600; }
+
+  .btn--header { white-space: nowrap; padding-inline: var(--s-12); width: var(--tap); min-height: var(--tap); justify-content: center; }
+  .btn--header__num { display: none; }
+
+  /* Mobile menu: native <details>, works without scripts */
+  .mnav { position: static; }
+  .mnav__toggle {
+    list-style: none; display: grid; place-items: center; width: var(--tap); height: var(--tap);
+    border-radius: 50%; cursor: pointer; color: var(--color-text);
+    border: 1.5px solid var(--color-text);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .mnav__toggle::-webkit-details-marker { display: none; }
+  .mnav__toggle:hover { background: var(--color-bg); }
+  .mnav__toggle :global(.mnav__close) { display: none; }
+  .mnav[open] .mnav__toggle :global(.mnav__close) { display: block; }
+  .mnav[open] .mnav__toggle :global(.mnav__open) { display: none; }
+  .mnav__panel {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    background: var(--color-surface); border-top: 1px solid var(--color-rule);
+    padding: var(--s-24) var(--space) var(--s-40);
+    box-shadow: 0 24px 0 0 var(--color-surface);
+  }
+  .mnav__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .mnav__list a, .mnav__list :global(.future-link) {
+    display: flex; align-items: center; min-height: 52px; font-size: var(--fs-20); white-space: nowrap;
+    text-decoration: none; border-bottom: 1px solid var(--color-rule);
+  }
+  .mnav__phones { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .mnav__contacts { display: grid; gap: var(--s-8); margin-top: var(--s-24); }
+  .mnav__phone { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-31); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; min-height: var(--tap); }
+  .mnav__mail { color: var(--color-accent); min-height: var(--tap); display: inline-flex; align-items: center; }
+  .mnav__lang { margin: var(--s-8) 0 0; display: flex; gap: var(--s-16); font-size: var(--fs-16); }
+  .mnav__lang span[aria-current] { font-weight: 600; }
+
+  @media (min-width: 600px) {
+    .btn--header { width: auto; padding-inline: var(--s-16) var(--s-24); }
+    .btn--header__num { display: inline; }
+    .btn--header__sr { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .dnav { display: block; }
+    .mnav { display: none; }
+    .lang { display: inline-flex; }
+    .bar { gap: var(--s-16); }
+  }
+  @media (min-width: 1360px) {
+    .tools :global(.search) { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const menu = document.querySelector<HTMLDetailsElement>("[data-mnav]");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  if (menu) {
+    menu.querySelectorAll("[data-mnav-link]").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+    });
+  }
+</script>

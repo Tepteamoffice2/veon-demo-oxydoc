@@ -1,0 +1,107 @@
+---
+import Section from "../Section.astro";
+import ProductCircle from "../ProductCircle.astro";
+import FutureLink from "../FutureLink.astro";
+import cp501 from "../../assets/products/cp501.png";
+import cpapMask from "../../assets/products/oxydoc-cpap-mask.png";
+import Icon from "../Icon.astro";
+import { FUTURE, phones } from "../../data/site";
+---
+<Section id="dlia-domu" rec="U-R004" class="home exhale">
+  <div class="container">
+    <div class="home__head">
+      <h2>Що потрібно вдома</h2>
+      <p class="lead muted">Почніть із ситуації, а не з каталогу. Менеджер допоможе підібрати прилад по телефону.</p>
+    </div>
+
+    <ul class="sit" role="list">
+      <li class="sit__item sit__item--oxygen" data-reveal>
+        <div class="sit__text">
+          <h3>Кисень удома</h3>
+          <p>Кисневі концентратори, балони та балончики, комплектуючі, пульсоксиметри.</p>
+          <FutureLink note={FUTURE}>Кисневе обладнання</FutureLink>
+        </div>
+        <figure class="sit__fig">
+          <ProductCircle src={cp501} alt="Кисневий концентратор OXYDOC CP501" sizes="(min-width: 1024px) 280px, 200px" widths={[200, 280, 400, 560]} />
+          <figcaption>OXYDOC CP501 — 5&nbsp;л/хв, з&nbsp;датчиком кисню</figcaption>
+        </figure>
+      </li>
+
+      <li class="sit__item sit__item--cpap" data-reveal style="--reveal-delay:60ms">
+        <div class="sit__text">
+          <h3>Апное сну: CPAP і BiPAP</h3>
+          <p>Апарати, маски, комплектуючі, уцінка.</p>
+          <FutureLink note={FUTURE}>CPAP і BiPAP</FutureLink>
+          <a class="btn btn--outline sit__call nowrap" href={phones[0].href}><Icon name="phone" size={18} />Допоможемо підібрати</a>
+        </div>
+        <figure class="sit__fig">
+          <ProductCircle src={cpapMask} alt="Апарат OXYDOC Авто CPAP/APAP з маскою" sizes="(min-width: 1024px) 220px, 200px" widths={[200, 300, 440, 600]} />
+        </figure>
+      </li>
+
+      <li class="sit__item sit__item--rent" data-reveal style="--reveal-delay:120ms">
+        <a class="sit__rent" href="#orenda">
+          <h3>Оренда на період лікування</h3>
+          <p>Коли прилад потрібен на 1–6 місяців.</p>
+          <span class="sit__go">Умови оренди</span>
+        </a>
+      </li>
+
+      <li class="sit__item sit__item--bar" data-reveal style="--reveal-delay:180ms">
+        <h3>Кисневий бар</h3>
+        <p>Апарати, міксери, стійки для кисневих коктейлів. Компанія починала саме з мережі кисневих барів.</p>
+        <FutureLink note={FUTURE}>Устаткування для кисневих коктейлів</FutureLink>
+        <a class="btn btn--outline sit__call nowrap" href={phones[0].href}><Icon name="phone" size={18} />Консультація із запуску</a>
+      </li>
+    </ul>
+  </div>
+</Section>
+
+<style>
+  :global(.home) { padding-top: calc(var(--pad-exhale) + var(--s-144) + var(--s-64)); }
+  .home__head { display: grid; gap: var(--s-16); margin-bottom: var(--s-40); }
+
+  .sit { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-16); grid-template-columns: minmax(0, 1fr); }
+  .sit__item { border-radius: var(--radius); padding: var(--s-24); display: grid; gap: var(--s-16); align-content: start; }
+  .sit__item h3 { font-size: var(--fs-31); }
+  .sit__text { display: grid; gap: var(--s-12); justify-items: start; align-content: start; }
+  .sit__item--oxygen, .sit__item--cpap { background: var(--color-surface); }
+  .sit__fig { margin: 0; display: grid; gap: var(--s-8); justify-items: center; }
+  .sit__fig :global(.pcircle) { width: min(180px, 60%); }
+  .sit__fig figcaption { font-size: var(--fs-14); color: var(--color-text-muted); text-align: center; }
+
+  .sit__item--rent { padding: 0; }
+  .sit__rent {
+    display: grid; gap: var(--s-12); align-content: start; height: 100%;
+    padding: var(--s-24); border-radius: var(--radius);
+    background: var(--color-field); color: var(--color-text); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+  }
+  .sit__rent:hover { background: var(--color-field-2); }
+  .sit__rent:active { transform: scale(0.99); }
+  .sit__go { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; margin-top: var(--s-8); }
+  .sit__rent:hover .sit__go { text-decoration-thickness: 3px; }
+
+  .sit__call { margin-top: var(--s-12); min-height: var(--tap); font-size: var(--fs-16); }
+  .sit__item--bar { border-top: 1px solid var(--color-text); border-radius: 0; padding-inline: 0; justify-items: start; }
+
+  @media (min-width: 768px) {
+    .sit { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gutter); }
+    .sit__item { padding: var(--s-40); }
+    .sit__item--oxygen { grid-column: span 7; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; }
+    .sit__item--cpap { grid-column: span 5; }
+    .sit__item--rent { grid-column: span 5; padding: 0; }
+    .sit__rent { padding: var(--s-40); }
+    .sit__item--bar { grid-column: span 7; padding-inline: 0; padding-top: var(--s-40); }
+    .sit__item--oxygen .sit__fig :global(.pcircle) { width: 100%; max-width: 280px; }
+    .sit__item--cpap .sit__fig { justify-items: end; }
+    .sit__item--cpap .sit__fig :global(.pcircle) { width: 200px; }
+  }
+  @media (min-width: 1024px) {
+    :global(.home) { padding-top: var(--pad-exhale); }
+    .home__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-content: start; min-height: 200px; margin-bottom: var(--s-64); }
+    .home__head > * { grid-column: 1; }
+    .sit__item--cpap { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    .sit__item--cpap .sit__fig :global(.pcircle) { width: 180px; }
+  }
+</style>
